@@ -12,7 +12,6 @@ import {
 } from '../../services/ingredientsSlice';
 
 export const ConstructorPage: FC = () => {
-
   const isIngredientsLoading = useSelector(selectIngredientsLoading);
   const ingredientsError = useSelector(selectIngredientsError);
 

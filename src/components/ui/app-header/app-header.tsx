@@ -10,11 +10,7 @@ import {
 } from '@zlden/react-developer-burger-ui-components';
 import { RootState, useSelector } from '../../../services/store';
 
-export const AppHeaderUI: FC<TAppHeaderUIProps> = ({
-  onConstructorClick,
-  onFeedClick,
-  onProfileClick
-}) => {
+export const AppHeaderUI: FC<TAppHeaderUIProps> = () => {
   const userName = useSelector(
     (state: RootState) => state.user.currentUser?.name
   );
@@ -29,7 +25,6 @@ export const AppHeaderUI: FC<TAppHeaderUIProps> = ({
               `${styles.link} ${isActive ? styles.link_active : ''}`
             }
             end
-            onClick={onConstructorClick}
           >
             <BurgerIcon type={'primary'} />
             <p className='text text_type_main-default ml-2 mr-10'>
@@ -41,7 +36,6 @@ export const AppHeaderUI: FC<TAppHeaderUIProps> = ({
             className={({ isActive }) =>
               `${styles.link} ${isActive ? styles.link_active : ''}`
             }
-            onClick={onFeedClick}
           >
             <ListIcon type={'primary'} />
             <p className='text text_type_main-default ml-2'>Лента заказов</p>
@@ -63,7 +57,6 @@ export const AppHeaderUI: FC<TAppHeaderUIProps> = ({
           className={({ isActive }) =>
             `${styles.link} ${isActive ? styles.link_active : ''} ${styles.link_position_last}`
           }
-          onClick={onProfileClick}
         >
           <ProfileIcon type={'primary'} />
           <p className='text text_type_main-default ml-2'>

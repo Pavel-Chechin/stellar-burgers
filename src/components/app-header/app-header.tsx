@@ -22,12 +22,5 @@ export const AppHeader: FC = () => {
     navigate('/profile');
   };
 
-  return (
-    <AppHeaderUI
-      userName=''
-      onConstructorClick={() => navigate('/')}
-      onFeedClick={() => navigate('feed')}
-      onProfileClick={() => navigate('/profile')}
-    />
-  );
+  return <AppHeaderUI userName='' />;
 };

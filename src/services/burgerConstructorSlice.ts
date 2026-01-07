@@ -8,7 +8,6 @@ import { orderBurgerApi } from '../utils/burger-api';
 import { TConstructorIngredient, TOrder, TIngredient } from '@utils-types';
 import { RootState } from './rootReducer';
 
-// Тип для состояния слайса
 export type TConstructorState = {
   burgerItems: {
     bun: TConstructorIngredient | null;
@@ -19,13 +18,11 @@ export type TConstructorState = {
   error: string | null;
 };
 
-const savedConstructor = localStorage.getItem('burgerItems');
-
-// Начальное состояние
 const initialState: TConstructorState = {
-  burgerItems: savedConstructor
-    ? JSON.parse(savedConstructor)
-    : { bun: null, ingredients: [] },
+  burgerItems: {
+    bun: null,
+    ingredients: []
+  },
   orderRequest: false,
   orderModalData: null,
   error: null
@@ -46,39 +43,47 @@ export const createOrder = createAsyncThunk<
     }
   }
 );
-// Slice конструктора
+
 export const burgerConstructorSlice = createSlice({
   name: 'burgerConstructor',
   initialState,
   reducers: {
     addToConstructor: {
-      reducer: (state, { payload }: PayloadAction<TConstructorIngredient>) => {
-        if (payload.type === 'bun') {
-          state.burgerItems.bun = payload;
+      reducer: (state, action: PayloadAction<TConstructorIngredient>) => {
+        if (action.payload.type === 'bun') {
+          state.burgerItems.bun = action.payload;
         } else {
-          state.burgerItems.ingredients.push(payload);
+          state.burgerItems.ingredients.push(action.payload);
         }
-        localStorage.setItem('burgerItems', JSON.stringify(state.burgerItems));
       },
       prepare: (ingredient: TIngredient) => ({
         payload: { ...ingredient, id: nanoid() }
       })
     },
+
     removeIngredient: (state, action: PayloadAction<string>) => {
       state.burgerItems.ingredients = state.burgerItems.ingredients.filter(
         (item) => item.id !== action.payload
       );
-      localStorage.setItem('burgerItems', JSON.stringify(state.burgerItems));
     },
+
     clearConstructor: (state) => {
       state.burgerItems = { bun: null, ingredients: [] };
       state.orderModalData = null;
-      localStorage.removeItem('burgerItems');
     },
+
     closeOrderModal: (state) => {
       state.orderModalData = null;
+    },
+
+    setConstructorFromStorage: (
+      state,
+      action: PayloadAction<TConstructorState['burgerItems']>
+    ) => {
+      state.burgerItems = action.payload;
     }
   },
+
   extraReducers: (builder) => {
     builder
       .addCase(createOrder.pending, (state) => {
@@ -89,7 +94,6 @@ export const burgerConstructorSlice = createSlice({
         state.orderRequest = false;
         state.orderModalData = action.payload;
         state.burgerItems = { bun: null, ingredients: [] };
-        localStorage.removeItem('burgerItems');
       })
       .addCase(createOrder.rejected, (state, action) => {
         state.orderRequest = false;
@@ -102,7 +106,8 @@ export const {
   addToConstructor,
   removeIngredient,
   clearConstructor,
-  closeOrderModal
+  closeOrderModal,
+  setConstructorFromStorage
 } = burgerConstructorSlice.actions;
 
 export const selectBurgerItems = (state: RootState) =>

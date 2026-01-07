@@ -35,9 +35,11 @@ export const BurgerConstructor: FC = () => {
     }
     const ingredientIds = [
       constructorItems.bun._id,
-      ...constructorItems.ingredients.map((i) => i._id)
+      ...constructorItems.ingredients.map((i) => i._id),
+      constructorItems.bun._id
     ];
     dispatch(createOrder({ ingredientIds }));
+    console.log(constructorItems);
   }, [
     constructorItems,
     orderRequest,
@@ -60,7 +62,6 @@ export const BurgerConstructor: FC = () => {
       ),
     [constructorItems]
   );
-
   return (
     <BurgerConstructorUI
       price={price}
