@@ -3,7 +3,7 @@ import { getIngredientsApi } from '../utils/burger-api';
 import { TIngredient } from '../utils/types';
 import { RootState } from '../services/rootReducer';
 
-type IngredientsState = {
+export type IngredientsState = {
   ingredients: TIngredient[];
   isLoading: boolean;
   fetchError: string | null;
