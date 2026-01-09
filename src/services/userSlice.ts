@@ -9,7 +9,7 @@ import {
 import { TUser } from '../utils/types';
 import { setCookie } from '../utils/cookie';
 
-interface AuthState {
+export interface AuthState {
   currentUser: TUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;

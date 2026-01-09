@@ -3,7 +3,7 @@ import { getFeedsApi } from '../utils/burger-api';
 import { TOrder, TOrdersData } from '../utils/types';
 import { RootState } from './rootReducer';
 
-interface FeedState extends TOrdersData {
+export interface FeedState extends TOrdersData {
   isLoading: boolean;
   fetchError: string | null;
 }
